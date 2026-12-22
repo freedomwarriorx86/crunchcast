@@ -244,8 +244,13 @@ body[data-view=class] #toast{bottom:auto;top:90px}
 html.vt-theme .bar,html.vt-theme .tabs,html.vt-theme main{view-transition-name:none}
 html.vt-theme::view-transition-old(root),html.vt-theme::view-transition-new(root){animation:none;mix-blend-mode:normal}
 .stack td::before{content:none}
-@media(max-width:1320px) and (min-width:901px){.wkf small,.me .mn{display:none}}
-@media(max-width:1140px) and (min-width:901px){.tabs a svg{display:none}.tabs a{padding:0 12px}.wkf{display:none}}
+@media(min-width:901px){
+ .bar .brand,.bar .tabs,.bar .right{flex:none}
+ .bar.c1 .me .mn,.bar.c1 .wkf small{display:none}.bar.c1 .me{padding:0 4px}
+ .bar.c2 .tabs a svg{display:none}.bar.c2 .tabs a{padding:0 12px}
+ .bar.c3 .wkf{display:none}
+ .bar.c4 .tabs a{padding:0 9px}.bar.c4 .brand{font-size:19px}
+}
 @media(max-width:900px){
  .tabs{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:8;margin:0;gap:0;background:var(--scr);padding:5px;border-radius:18px;box-shadow:0 14px 30px -10px #000a}
  .tabs a{flex:1;flex-direction:column;gap:1px;font-size:13px;padding:6px 0;justify-content:center;min-height:54px;border-radius:13px}
@@ -705,8 +710,18 @@ function bar(){
  const nm=S.me.name||'You';$('meBtn').innerHTML=`${av(nm,36)}<span class="mn">${esc(first(nm))}</span>`;
  $('sampleNote').hidden=!(S.items.some(x=>x.sample)||S.mates.some(m=>m.sample));
 }
-function moveInd(){const a=document.querySelector('#tabs a[aria-current]'),ind=$('ind');if(!a){ind.style.width='0px';return}ind.style.left=a.offsetLeft+'px';ind.style.width=a.offsetWidth+'px';if(!ind.classList.contains('ready'))requestAnimationFrame(()=>requestAnimationFrame(()=>ind.classList.add('ready')))}
-const tabsRO=new ResizeObserver(moveInd);tabsRO.observe($('tabs'));
+function moveInd(instant){
+ const a=document.querySelector('#tabs a[aria-current]'),ind=$('ind');if(!a){ind.style.width='0px';return}
+ if(instant)ind.style.transition='none';
+ ind.style.left=a.offsetLeft+'px';ind.style.width=a.offsetWidth+'px';
+ if(instant){void ind.offsetWidth;ind.style.transition=''}
+ if(!ind.classList.contains('ready'))requestAnimationFrame(()=>requestAnimationFrame(()=>ind.classList.add('ready')));
+}
+const barEl=document.querySelector('.bar'),barW=barEl.querySelector('.wrap');
+function fit(){let n=0;for(;n<=4;n++){for(let k=1;k<=4;k++)barEl.classList.toggle('c'+k,k<=n);if(barW.scrollWidth<=barW.clientWidth+1)break}}
+const fitRO=new ResizeObserver(()=>{fit();moveInd(true)});fitRO.observe(barW);
+const tabsRO=new ResizeObserver(()=>moveInd(true));tabsRO.observe($('tabs'));
+document.fonts?.ready.then(()=>{fit();moveInd(true)});
 const radRO=new ResizeObserver(()=>{if(view==='radar')radar()});radRO.observe($('rad'));
 
 function render(){
@@ -715,7 +730,7 @@ function render(){
  document.querySelectorAll('section[data-view]').forEach(s=>s.classList.toggle('on',s.dataset.view===view));
  cls2();
  document.querySelectorAll('#tabs a').forEach(a=>a.dataset.v===view?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
- moveInd();save();boot=false;
+ fit();moveInd();save();boot=false;
 }
 function route(){const h=location.hash.slice(1);view=['radar','calendar','plan','requests','class','you'].includes(h)?h:'radar';if(view==='radar')boot=true;render()}
 addEventListener('hashchange',()=>{const go=()=>{route();scrollTo(0,0)};if(document.startViewTransition&&!RM())document.startViewTransition(go);else go()});
