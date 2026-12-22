@@ -108,7 +108,7 @@ footer.sample{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:
 .tile .mini i{width:7px;height:6px;background:#fff;box-shadow:0 0 0 1.5px var(--edge)}
 .tile .mini i.x{background:transparent}
 .tile.done-b{--tc:#8a8fb0}
-.hero-p{position:absolute;left:50%;top:-50px;translate:-50% 0;z-index:2;pointer-events:none}
+.hero-p{position:absolute;left:50%;top:-62px;translate:-50% 0;z-index:2;pointer-events:none}
 .flag{position:absolute;top:-8px;right:-6px;font:400 11px var(--pix);background:var(--y);padding:2px 4px;box-shadow:0 0 0 2px var(--edge)}
 .detail{margin-top:34px;padding:22px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:start}
 .ilist{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:12px}
@@ -227,6 +227,37 @@ tr:last-child td{border-bottom:0}
 .clsl{display:grid;gap:12px;margin-top:18px}
 .clr{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1.3fr);gap:12px;align-items:center;padding:6px 12px;background:var(--panel);box-shadow:var(--pb);margin:4px}
 
+/* study */
+.pickrow{max-width:440px;margin-bottom:26px}.pickrow label{margin-top:0}
+.sgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:30px;align-items:start}
+.fb,.fc{padding:22px;display:grid;gap:14px;justify-items:center;text-align:center}
+.timer{font:400 clamp(38px,5.4vw,60px) var(--pix)}
+.durs{display:flex;gap:4px;flex-wrap:wrap;justify-content:center}
+.durs button[aria-pressed=true]{background:var(--g)}
+.durs button[aria-pressed=false]{background:var(--panel);color:var(--ink)}
+.fhp{display:flex;gap:3px;justify-content:center;flex-wrap:wrap}
+.fhp i{width:14px;height:16px;background:var(--r);box-shadow:0 0 0 2px var(--edge)}
+.fhp i.x{background:transparent}
+.card{all:unset;box-sizing:border-box;cursor:pointer;width:calc(100% - 8px);min-height:220px;display:grid;place-items:center;align-content:center;padding:24px;background:var(--panel2);box-shadow:var(--pb),0 10px 0 0 var(--edge);margin:4px 4px 14px;font:24px/1.4 var(--body);text-align:center}
+.card.back{background:light-dark(#dff7e8,#1d3b2c)}
+.card .k{display:block;margin-bottom:14px;color:var(--mute)}
+.card:focus-visible{outline:4px dashed var(--r);outline-offset:6px}
+.lv5{display:flex;gap:3px}.lv5 i{width:10px;height:10px;box-shadow:0 0 0 2px var(--edge)}.lv5 i.on{background:var(--g)}
+.deck{padding:22px;margin-top:34px}
+.dl2{list-style:none;margin:16px 0;padding:0;display:grid;gap:10px}
+.dl2 li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:8px 12px;background:var(--panel2);box-shadow:var(--pb);margin:4px}
+.addc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:8px;align-items:end}
+.hudt{font:400 13px var(--pix);color:var(--y)}
+/* wardrobe */
+.wrd{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;padding:22px;align-items:center;margin-top:18px}
+.wprev{background:linear-gradient(var(--sky),var(--sky2));padding:24px 40px 14px;box-shadow:var(--pb);margin:4px;display:grid;place-items:center}
+.wopts{display:grid;gap:14px}
+.wg .k{display:block;margin-bottom:6px}
+.sws{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.sw{width:44px;min-height:44px;padding:0;background:var(--sw);display:grid;place-items:center}
+.sw[aria-pressed=true],.swt[aria-pressed=true]{outline:4px solid var(--ink);outline-offset:3px}
+.swt[aria-pressed=true]{background:var(--g)}.swt[aria-pressed=false]{background:var(--panel);color:var(--ink)}
+.sw.lk,.swt.lk{background:repeating-linear-gradient(45deg,var(--panel2) 0 6px,var(--panel) 6px 12px);color:var(--mute)}
 dialog{border:0;padding:0;background:var(--panel);color:var(--ink);width:min(540px,calc(100vw - 32px));max-height:calc(100vh - 32px);box-shadow:var(--pb),0 12px 0 0 var(--edge)}
 dialog::backdrop{background:#0a0818b0}
 dialog form{padding:24px}
@@ -239,6 +270,8 @@ body[data-view=party] #toast{bottom:auto;top:96px}
 .banner[hidden]{display:none}
 .banner>div{background:#1d1a33;color:var(--y);font:400 clamp(18px,3vw,30px)/1.5 var(--pix);padding:26px 34px;text-align:center;box-shadow:0 0 0 6px #f4f1de,0 0 0 12px #1d1a33;display:grid;justify-items:center;gap:14px}
 .banner small{font:20px/1.4 var(--body);color:#f4f1de;max-width:24em}
+.stage.off *,.stage.off{animation-play-state:paused!important}
+.sky .cl{will-change:translate}
 .shake{animation:shake .4s steps(6)}
 @keyframes shake{20%{translate:-6px 3px}40%{translate:5px -4px}60%{translate:-4px -2px}80%{translate:4px 3px}}
 html.vt-theme .bar,html.vt-theme .tabs,html.vt-theme main{view-transition-name:none}
@@ -257,7 +290,7 @@ html.vt-theme::view-transition-old(root),html.vt-theme::view-transition-new(root
  .ind{top:6px;bottom:6px;box-shadow:none}
  .tabs .n{position:absolute;top:2px;right:calc(50% - 26px)}
  #toast{bottom:100px}
- .stage .wrap,.qgrid,.rgrid,.pgrid{grid-template-columns:minmax(0,1fr)}
+ .stage .wrap,.qgrid,.rgrid,.pgrid,.sgrid{grid-template-columns:minmax(0,1fr)}
  .side{position:static}
  .hud{min-width:110px}
 }
@@ -272,8 +305,9 @@ html.vt-theme::view-transition-old(root),html.vt-theme::view-transition-new(root
  .tile .dn{font-size:11px}
  .tile .sp:not(.boss-s){width:26px;height:auto}
  .tile.bosst .sp{width:40px;height:auto;margin-top:-18px}
- .hero-p svg{width:24px;height:auto}.hero-p{top:-34px}
- .detail{grid-template-columns:minmax(0,1fr)}
+ .hero-p svg{width:24px;height:auto}.hero-p{top:-42px}
+ .detail,.wrd,.addc{grid-template-columns:minmax(0,1fr)}
+ .dl2 li{grid-template-columns:minmax(0,1fr) auto}.dl2 li .bk{grid-column:1}
  .rform .row,.row2{grid-template-columns:minmax(0,1fr)}
  .yh{grid-template-columns:minmax(0,1fr)}
  .clr{grid-template-columns:auto minmax(0,1fr)}.clr input{grid-column:1/-1}
@@ -298,6 +332,8 @@ html.vt-theme::view-transition-old(root),html.vt-theme::view-transition-new(root
  @keyframes pin{from{opacity:0;translate:0 12px}}
  .boot .tile{animation:pin .4s steps(4) both}
  .n.bump{animation:bump .4s steps(4)}
+ .hitf{animation:hitf .35s steps(4)}
+ @keyframes hitf{25%,75%{filter:brightness(2.4)}50%{translate:6px 0}}
  @keyframes bump{50%{scale:1.5}}
  .banner>div{animation:bnr .5s steps(5) both}
  @keyframes bnr{from{scale:.3;opacity:0}}
@@ -311,12 +347,14 @@ html.vt-theme::view-transition-old(root),html.vt-theme::view-transition-new(root
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="symdefs"></defs></svg>
 <header class="bar"><div class="wrap">
  <a class="brand" href="#map"><span id="logo"></span><span class="bt">Crunchcast</span></a>
  <nav class="tabs" id="tabs" aria-label="Main">
   <span class="ind" id="ind" aria-hidden="true"></span>
   <a href="#map" data-v="map"><svg viewBox="0 0 10 10" shape-rendering="crispEdges" fill="currentColor"><path d="M0 1h3v1h1v1h2V2h1V1h3v8H7V8H6V7H4v1H3v1H0zM1 2v6h1V7h1V6h1V5h2v1h1v1h1v1h1V2H8v1H7v1H3V3H2V2z"/></svg><span class="tl">Map</span></a>
   <a href="#quests" data-v="quests"><svg viewBox="0 0 10 10" shape-rendering="crispEdges" fill="currentColor"><path d="M1 0h6v1h1v1h1v8H1zM2 1v8h6V3H7V1zM3 3h3v1H3zM3 5h4v1H3zM3 7h4v1H3z"/></svg><span class="tl">Quests</span></a>
+  <a href="#study" data-v="study"><svg viewBox="0 0 10 10" shape-rendering="crispEdges" fill="currentColor"><path d="M0 1h4v1h1v8H4V9H0zM10 1H6v1H5v8h1V9h4zM1 2v6h3V2zM6 2v6h3V2z"/></svg><span class="tl">Study</span><span class="n" id="focN" hidden></span></a>
   <a href="#requests" data-v="requests"><svg viewBox="0 0 10 10" shape-rendering="crispEdges" fill="currentColor"><path d="M0 1h10v7H4L2 10V8H0zM1 2v5h2v1l1-1h5V2z"/></svg><span class="tl">Requests</span><span class="n" id="reqN" hidden></span></a>
   <a href="#party" data-v="party"><svg viewBox="0 0 10 10" shape-rendering="crispEdges" fill="currentColor"><path d="M2 1h2v1h1v2H4v1H2V4H1V2h1zM6 1h2v1h1v2H8v1H6V4H5V2h1zM0 6h5v3H0zM5 6h5v3H5z"/></svg><span class="tl">Party</span><span class="n" id="roomN" hidden></span></a>
   <a href="#log" data-v="log"><svg viewBox="0 0 10 10" shape-rendering="crispEdges" fill="currentColor"><path d="M0 1h10v9H0zM1 3v6h8V3zM2 4h2v2H2zM5 4h2v2H5zM2 7h2v1H2z"/></svg><span class="tl">Log</span></a>
@@ -348,6 +386,23 @@ html.vt-theme::view-transition-old(root),html.vt-theme::view-transition-new(root
  <div class="head"><div><h2>Quests</h2><p>Prep sessions are spread over lighter days before each assessment. Finish one to earn XP and damage that day's boss.</p></div><button class="ghost" type="button" id="replan">Reroll plan</button></div>
  <div class="targets" id="targets"></div>
  <div class="qgrid"><div id="agenda"></div><aside class="side pb" id="streak"></aside></div>
+</div></section>
+
+<section data-view="study"><div class="wrap">
+ <div class="head"><div><h2>Study</h2><p>Pick what you are studying for. Fight a focus battle to stay on task, or drill the flashcards. A won focus battle counts as one of that test's quests.</p></div></div>
+ <div class="pickrow"><label for="stItem">Studying for</label><select id="stItem"></select></div>
+ <div class="sgrid">
+  <div class="fb pb" id="focus"></div>
+  <div class="fc pb" id="cards"></div>
+ </div>
+ <div class="deck pb">
+  <h3>Flashcard deck</h3><p class="mute" style="margin-top:8px">Cards you know climb five levels. Missed cards drop back to the start and come round again.</p>
+  <ul class="dl2" id="dlist"></ul>
+  <div class="addc"><div><label for="cF">Question</label><input id="cF" autocomplete="off" placeholder="e.g. Where is DNA stored?"></div><div><label for="cB">Answer</label><input id="cB" autocomplete="off" placeholder="e.g. In the nucleus"></div><button type="button" class="g" id="cAdd">Add card</button></div>
+  <label for="cBulk">Paste many cards, one per line as question - answer</label>
+  <textarea id="cBulk" rows="3" placeholder="Mitochondria - powerhouse of the cell&#10;Osmosis - water moving across a membrane"></textarea>
+  <div class="btns"><button type="button" class="ghost sm" id="cBulkBtn">Add all</button></div>
+ </div>
 </div></section>
 
 <section data-view="requests"><div class="wrap">
@@ -403,7 +458,9 @@ html.vt-theme::view-transition-old(root),html.vt-theme::view-transition-new(root
 <section data-view="player"><div class="wrap">
  <div class="yh pb" id="yh"></div>
  <div class="figs" id="yfigs"></div>
- <h3 class="sec">Trophies</h3><p class="mute">Earned by training, negotiating and teaming up.</p>
+ <h3 class="sec" id="wardh">Wardrobe</h3><p class="mute">Dress your character. Locked items unlock with levels, streaks, trophies and boss wins.</p>
+ <div class="wrd pb" id="ward"></div>
+ <h3 class="sec">Trophies</h3><p class="mute">Earned by training, studying, negotiating and teaming up.</p>
  <div class="troph" id="troph"></div>
  <h3 class="sec">Classes and teachers</h3><p class="mute">Teacher names go into your requests.</p>
  <div class="clsl" id="clsl"></div>
@@ -453,12 +510,24 @@ const RM=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 let uid=Date.now();const nid=p=>p+(uid++).toString(36);
 
 /* ---------- pixel sprites ---------- */
-function spr(rows,pal,px,cls=''){const h=rows.length,w=Math.max(...rows.map(r=>r.length));let r='';
- rows.forEach((row,y)=>{let x=0;while(x<row.length){const c=row[x];let e=x;while(e<row.length&&row[e]===c)e++;if(c!=='.'&&pal[c])r+=`<rect x="${x}" y="${y}" width="${e-x}" height="1" fill="${pal[c]}"/>`;x=e}});
- return`<svg class="sp ${cls}" viewBox="0 0 ${w} ${h}" width="${w*px}" height="${h*px}" shape-rendering="crispEdges" aria-hidden="true">${r}</svg>`}
+const SYM=new Map();
+function spr(rows,pal,px,cls=''){const h=rows.length,w=Math.max(...rows.map(r=>r.length)),key=rows.join('|')+Object.entries(pal).join();let id=SYM.get(key);
+ if(!id){id='y'+SYM.size;SYM.set(key,id);let r='';rows.forEach((row,y)=>{let x=0;while(x<row.length){const c=row[x];let e=x;while(e<row.length&&row[e]===c)e++;if(c!=='.'&&pal[c])r+=`<rect x="${x}" y="${y}" width="${e-x}" height="1" fill="${pal[c]}"/>`;x=e}});
+  $('symdefs').insertAdjacentHTML('beforeend',`<symbol id="${id}" viewBox="0 0 ${w} ${h}">${r}</symbol>`)}
+ return`<svg class="sp ${cls}" viewBox="0 0 ${w} ${h}" width="${w*px}" height="${h*px}" shape-rendering="crispEdges" aria-hidden="true"><use href="#${id}"/></svg>`}
 const P={K:'#1d1a33',W:'#ffffff',Y:'#ffcc33',O:'#ffb000',L:'#fff1a8',S:'#f2c49b',B:'#3a5bd9',R:'#ff4d6d',G:'#c9cde0',g:'#9aa0bd',D:'#6f7593',b:'#4cc9f0',V:'#6b5c9a',v:'#4e4275',E:'#ffe14d',F:'#ff8a2b'};
-const HERO=['...KKKKKK...','..KYYYYYYK..','.KYYYYYYYYK.','.KYSSSSSSYK.','.KYSKSSKSYK.','.KYSSSSSSYK.','..KSSRRSSK..','.KKYYYYYYKK.','KYYYYKKYYYYK','KSYYYYYYYYSK','.KYYYYYYYYK.','..KYYYYYYK..','..KBBK.KBBK.','..KBBK.KBBK.','.KRRRK.KRRRK','.KKKKK.KKKKK'];
+const HERO_OLD=['...KKKKKK...','..KYYYYYYK..','.KYYYYYYYYK.','.KYSSSSSSYK.','.KYSKSSKSYK.','.KYSSSSSSYK.','..KSSRRSSK..','.KKYYYYYYKK.','KYYYYKKYYYYK','KSYYYYYYYYSK','.KYYYYYYYYK.','..KYYYYYYK..','..KBBK.KBBK.','..KBBK.KBBK.','.KRRRK.KRRRK','.KKKKK.KKKKK'];
 const BOSS=['.......KKKKK..........','.....KKVVVVVKK.KKK....','....KVVVVVVVVVKVVVK...','...KVVVVVVVVVVVVVVVK..','..KVVKKVVVVVVVVKKVVVK.','.KVVVVWKKVVVVKKWVVVVVK','.KVVVWWKWVVVVWKWWVVVVK','KVVVVWWWWVVVVWWWWVVVVK','KVVVVVWWVVVVVVWWVVVVVK','KVVVVVVVVKKKKVVVVVVVVK','KVVVVVVVKVVVVKVVVVVVVK','.KvvvvvvvvvvvvvvvvvvK.','..KKKKKKKKKKKKKKKKKK..','.......KEK....KEK.....','......KEEK...KEEK.....','.....KEEK...KEEK......','......KEK....KEK......','.......K......K.......'];
+const DEFLOOK={coat:'#ffcc33',hood:1,hair:'#3b2a20',skin:'#f2c49b',boots:'#ff4d6d',acc:'none'};
+function heroRows(L){
+ const top=L.acc==='crown'?['...Y.YY.Y...','...YYYYYY...','...YOYYOY...']:['............','............','............'];
+ let head=L.hood?['...KKKKKK...','..KCCCCCCK..','.KCCCCCCCCK.','.KCSSSSSSCK.','.KCSKSSKSCK.','.KCSSSSSSCK.','..KSSMMSSK..']:['...KKKKKK...','..KHHHHHHK..','.KHHHHHHHHK.','.KHSSSSSSHK.','.KSSKSSKSSK.','.KSSSSSSSSK.','..KSSMMSSK..'];
+ if(L.acc==='cap')head=['...KKKKKK...','..KAAAAAAKKK','.KAAAAAAAAAK',...head.slice(3)];
+ if(L.acc==='shades')head[4]=L.hood?'.KCKKSSKKCK.':'.KSKKSSKKSK.';
+ if(L.acc==='phones'){head[0]='..PKKKKKKP..';for(const i of[2,3,4,5])head[i]='P'+head[i].slice(1,11)+'P'}
+ return[...top,...head,'.KKCCCCCCKK.','KCCCCKKCCCCK','KSCCCCCCCCSK','.KCCCCCCCCK.','..KCCCCCCK..','..KBBK.KBBK.','..KBBK.KBBK.','.KTTTK.KTTTK','.KKKKK.KKKKK'];
+}
+const hero=(px,cls='')=>{const L=S.me.look||DEFLOOK;return spr(heroRows(L),{K:'#1d1a33',C:L.coat,S:L.skin,H:L.hair,M:'#c0504d',B:'#3a5bd9',T:L.boots,A:'#4cc9f0',P:'#ff6fb5',Y:'#ffcc33',O:'#ff4d6d'},px,cls)};
 const SUN=['....Y....','.Y..O..Y.','...OOO...','..OLLLO..','YOOLLLOOY','..OLLLO..','...OOO...','.Y..O..Y.','....Y....'];
 const FAIR=['..OO........','.OLLO.......','.OLKKKK.....','..KWWWWK.KK.','.KWWWWWWKWWK','KWWWWWWWWWWK','KWWWWWWWWWWK','.KGGGGGGGGK.','..KKKKKKKK..'];
 const CLOUD=['....KKKK.....','...KWWWWK.KK.','..KWWWWWWKWWK','.KWWWWWWWWWWK','KWWWWWWWWWWWK','KGGGGGGGGGGGK','.KKKKKKKKKKK.'];
@@ -485,6 +554,7 @@ function sample(){
   ['Algebra II','Logarithms quiz','quiz','minor',0,4],['English 11','Gatsby project','project','major',2,1],['Chemistry','Lab report','lab','minor',2,2],['Algebra II','Unit 5 test','test','major',2,4],
   ['AP Biology','Genetics quiz','quiz','minor',3,0],['US History','Unit test','test','major',3,2],['English 11','Rhetoric essay','essay','major',3,2],['Spanish III','Oral exam','test','major',3,2],
   ['Chemistry','Gas laws quiz','quiz','minor',4,1],['AP Biology','Unit 6 test','test','major',4,3],['Algebra II','Midterm','test','major',5,2],['US History','Document project','project','major',5,4]];
+ const D=a=>a.map(([f,b],i)=>({id:'c'+hsh(f),f,b,box:i%3===0?2:i%3===1?1:0}));
  const M=(name,a)=>({name,sample:true,items:a.map(([c,w,x,y])=>({cls:c,w,date:day(x,y)}))});
  return{me:{name:'Alex Rivera',sample:true},xp:260,defeated:[],
   classes:C.map(([n,t],i)=>({name:n,teacher:t,h:HUES[i]})),
@@ -493,11 +563,14 @@ function sample(){
    M('Jordan Lee',[['AP Biology','major',1,3],['US History','major',1,3],['French II','major',1,3],['Geometry','minor',3,2]]),
    M('Priya Shah',[['Chemistry','major',1,3],['AP Biology','major',1,3],['Calculus','minor',1,3],['US History','major',3,2],['Spanish III','major',3,2],['English 11','major',3,2]]),
    M('Sam Whitaker',[['Algebra II','major',2,4],['Chemistry','minor',2,2]])],
+  decks:{s0:D([['Where does glycolysis happen?','In the cytoplasm'],['Net ATP made by glycolysis','2 ATP per glucose'],['Where does the Krebs cycle happen?','In the mitochondrial matrix'],['Final electron acceptor in the electron transport chain','Oxygen'],['What does glycolysis turn glucose into?','2 pyruvate'],['What powers ATP synthase?','A proton (H+) gradient across the inner membrane'],['What does fermentation regenerate?','NAD+ so glycolysis can keep going'],['About how much ATP comes from one glucose with oxygen?','About 30 to 32 ATP']]),
+   s1:D([['How many particles are in one mole?','6.022 x 10^23 (Avogadro\'s number)'],['Molar mass of water','About 18.02 g/mol'],['What is the limiting reactant?','The reactant that runs out first and caps the product'],['Percent yield formula','Actual yield / theoretical yield x 100'],['Moles of O2 to burn 1 mol of CH4','2 mol (CH4 + 2O2 -> CO2 + 2H2O)']]),
+   s2:D([['13th Amendment (1865)','Abolished slavery'],['14th Amendment (1868)','Citizenship and equal protection under the law'],['15th Amendment (1870)','Voting rights regardless of race'],['Freedmen\'s Bureau','Federal agency that helped formerly enslaved people with food, schools and work'],['Compromise of 1877','Federal troops left the South, ending Reconstruction']])},
   prep:{},log:[1,2,3,4].map(k=>{const d=new Date(today);d.setDate(d.getDate()-k);return ymd(d)}),reqs:[],rooms:{}};
 }
-let S={me:{name:''},xp:0,defeated:[],classes:[],items:[],mates:[],prep:{},log:[],reqs:[],rooms:{}};
+let S={me:{name:'',look:{...DEFLOOK}},xp:0,defeated:[],classes:[],items:[],mates:[],prep:{},log:[],reqs:[],rooms:{},decks:{},focus:null,focusDone:0};
 let view='map',sel=null,undoStack=[],tTimer=0,editing=null,room=null,rTouched=false,boot=true,pendingCos=[];
-const fix=d=>Object.assign({me:{name:''},xp:0,defeated:[],classes:[],items:[],mates:[],prep:{},log:[],reqs:[],rooms:{}},d);
+const fix=d=>{const o=Object.assign({me:{name:''},xp:0,defeated:[],classes:[],items:[],mates:[],prep:{},log:[],reqs:[],rooms:{},decks:{},focus:null,focusDone:0},d);o.me.look=Object.assign({},DEFLOOK,o.me.look||{});return o};
 const save=()=>{if(TEMP)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const cls=n=>S.classes.find(c=>c.name===n);
 const hueOf=n=>cls(n)?.h||HUES[hsh(n)%HUES.length];
@@ -543,14 +616,15 @@ let bTimer=0;function banner(html,snd){$('bannerIn').innerHTML=html;$('banner').
 function popXP(el,txt){if(!el||RM())return;const r=el.getBoundingClientRect(),p=document.createElement('span');p.className='pop';p.textContent=txt;p.style.left=r.left+'px';p.style.top=r.top-10+'px';document.body.append(p);p.animate([{transform:'translateY(0)',opacity:1},{transform:'translateY(-46px)',opacity:0}],{duration:900,easing:'steps(6)'}).onfinish=()=>p.remove()}
 function checkWins(lv0){
  for(const d of storms()){const[hp,mx]=hpOfDay(d);if(mx&&!hp&&!S.defeated.includes(d)){S.defeated.push(d);S.xp+=50;banner(`<span>Boss defeated!</span>${spr(TROPHY,P,6)}<small>${esc(bossName(d))} on ${esc(fmt(d))}. +50 XP</small>`,'win');return}}
- if(level()>lv0)banner(`<span>Level up!</span>${spr(HERO,P,5)}<small>You reached level ${level()}.</small>`,'lvl');
+ if(level()>lv0)banner(`<span>Level up!</span>${hero(5)}<small>You reached level ${level()}.</small>`,'lvl');
 }
-function change(fn,msg){const lv0=level();undoStack.push(JSON.stringify(S));if(undoStack.length>30)undoStack.shift();fn();buildPlan();checkWins(lv0);render();if(msg)toast(msg,true)}
+function change(fn,msg){const lv0=level(),o0=openSet();undoStack.push(JSON.stringify(S));if(undoStack.length>30)undoStack.shift();fn();buildPlan();checkWins(lv0);render();if(msg)toast(msg,true);
+ const nw=openSet().filter(n=>!o0.includes(n));if(nw.length)setTimeout(()=>toast(`Wardrobe unlocked: ${andList(nw)}. Try it on your player page.`),$('banner').hidden?800:2500)}
 $('tUndo').addEventListener('click',()=>{const v=undoStack.pop();if(!v)return;S=JSON.parse(v);render();toast('Undone.')});
 
 /* ---------- map ---------- */
 function sky(){
- let h='';for(let i=0;i<5;i++)h+=`<span class="cl" style="top:${6+i*15}%;left:${(i*23)%90}%;animation-delay:${-i*13}s;animation-duration:${50+i*12}s">${spr(CLOUD,{K:'transparent',W:'#ffffff',G:'#e3f3ff'},4+(i%2)*2)}</span>`;
+ let h='';for(let i=0;i<3;i++)h+=`<span class="cl" style="top:${6+i*15}%;left:${(i*23)%90}%;animation-delay:${-i*13}s;animation-duration:${50+i*12}s">${spr(CLOUD,{K:'transparent',W:'#ffffff',G:'#e3f3ff'},4+(i%2)*2)}</span>`;
  for(let i=0;i<28;i++){const a=hsh('s'+i);h+=`<i class="st" style="left:${a%100}%;top:${(a>>7)%70}%;animation-delay:${(a%10)/5}s"></i>`}
  $('sky').innerHTML=h;
 }
@@ -570,7 +644,8 @@ function mapGrid(){
  for(let w=0;w<WEEKS;w++){h+=`<span class="wl" style="grid-row:${w+1};grid-column:1">W${w+1}<span>${esc(fmt(day(w,0),{month:'short',day:'numeric'}))}</span></span>`;
   for(let d=0;d<5;d++){const k=day(w,d),L=lvl(k),col=(w%2?4-d:d)+2,[hp,mx]=hpOfDay(k),beaten=L===4&&S.defeated.includes(k),l=on(S.items,k),boss=L===4&&!beaten,seg=Math.min(mx,8);
    h+=`<button type="button" class="tile${k<T?' past':''}${boss?' bosst':''}${beaten?' done-b':''}${k===sel?' sel':''}" data-pick="${k}" data-i="${days.indexOf(k)}" style="grid-row:${w+1};grid-column:${col};--tc:${TC[L]};animation-delay:${(w*5+d)*.025}s" aria-label="${esc(fmt(k))}: ${beaten?'boss defeated':WX[L]}, ${l.length} due">
-    ${k===T?`<span class="hero-p bob">${spr(HERO,P,3)}</span>`:''}${boss?spr(BOSS,P,3,'boss-s'):beaten?spr(TROPHY,P,3):wx(L,3)}<span class="dn"><span class="wd">${esc(fmt(k,{weekday:'short'}).slice(0,2))} </span><span class="ws">${esc(fmt(k,{weekday:'narrow'}))}</span>${parse(k).getDate()}</span>${boss&&mx?`<span class="mini">${Array.from({length:seg},(_,i)=>`<i class="${i<Math.ceil(hp/mx*seg)?'':'x'}"></i>`).join('')}</span>`:''}${mateStorm(k).length&&L>=3?`<span class="flag">+${mateStorm(k).length}</span>`:''}</button>`}}
+    ${k===T?`<span class="hero-p bob">${hero(3)}</span>`:''}${boss?spr(BOSS,P,3,'boss-s'):beaten?spr(TROPHY,P,3):wx(L,3)}<span class="dn"><span class="wd">${esc(fmt(k,{weekday:'short'}).slice(0,2))} </span><span class="ws">${esc(fmt(k,{weekday:'narrow'}))}</span>${parse(k).getDate()}</span>${boss&&mx?`<span class="mini">${Array.from({length:seg},(_,i)=>`<i class="${i<Math.ceil(hp/mx*seg)?'':'x'}"></i>`).join('')}</span>`:''}${mateStorm(k).length&&L>=3?`<span class="flag">+${mateStorm(k).length}</span>`:''}</button>`}}
+ const sg=h.length+'|'+h.slice(0,0)+JSON.stringify([S.me.look,S.defeated,sel,boot])+h;if(sg===mapSig)return;mapSig=sg;
  $('mapGrid').innerHTML=`<svg class="mpath" id="mpath" aria-hidden="true"></svg>`+h;
  $('stage').classList.toggle('boot',boot);
 }
@@ -579,6 +654,7 @@ function drawPath(){const g=$('mapGrid'),sv=$('mpath');if(!g||!sv||!g.offsetWidt
  sv.setAttribute('viewBox',`0 0 ${R.width.toFixed(0)} ${R.height.toFixed(0)}`);sv.setAttribute('width',R.width);sv.setAttribute('height',R.height);
  sv.innerHTML=`<polyline points="${pts}" fill="none" stroke="var(--edge)" stroke-width="12"/><polyline points="${pts}" fill="none" stroke="#fff1a8" stroke-width="4" stroke-dasharray="8 8"/>`}
 const mapRO=new ResizeObserver(drawPath);mapRO.observe($('mapGrid'));
+const stageIO=new IntersectionObserver(es=>{for(const e of es)$('stage').classList.toggle('off',!e.isIntersecting)});stageIO.observe($('stage'));
 function detail(){
  const D=sel||ahead[0],l=on(S.items,D),L=lvl(D),beaten=S.defeated.includes(D),ms=mateStorm(D);
  $('detail').innerHTML=`<div>${L===4&&!beaten?`<span class="float">${spr(BOSS,P,5)}</span>`:beaten?spr(TROPHY,P,7):wx(L,7)}</div><div><span class="k" style="color:var(--mute)">Stage ${days.indexOf(D)+1} of ${days.length}${D===T?', today':''}</span><h2 style="margin-top:8px">${esc(fmt(D,{weekday:'long',month:'long',day:'numeric'}))}</h2>
@@ -680,13 +756,14 @@ function trophies(){
  const done=Object.values(S.prep).flatMap(p=>p.s).filter(s=>s.done);
  const early=Object.entries(S.prep).some(([id,p])=>{const x=S.items.find(i=>i.id===id);return x&&p.s.some(s=>s.done&&days.indexOf(x.date)-days.indexOf(s.date)>=5)});
  return[['Boss slayer','Defeat a boss by finishing all its prep',S.defeated.length>0],['Early bird','Finish a quest five school days early',early],['On fire','Keep a five-day streak',streak()>=5],['Diplomat','Send a reschedule request',S.reqs.length>0],
-  ['Weather changed','Get a request approved',S.reqs.some(r=>r.status==='ok')],['Party up','Send a group request',S.reqs.some(r=>r.cos.length)],['Mapmaker','Add an assessment yourself',S.items.some(x=>!x.sample)],['Ten quests','Finish ten quests',done.length>=10]];
+  ['Weather changed','Get a request approved',S.reqs.some(r=>r.status==='ok')],['Party up','Send a group request',S.reqs.some(r=>r.cos.length)],['Mapmaker','Add an assessment yourself',S.items.some(x=>!x.sample)],['Ten quests','Finish ten quests',done.length>=10],['Deep focus','Win a focus battle',S.focusDone>0],['Card shark','Get ten flashcards to the top level',Object.values(S.decks).flat().filter(c=>c.box>=4).length>=10]];
 }
 function player(){
  const nm=S.me.name||'Player',B=trophies(),got=B.filter(b=>b[2]).length,dn=Object.values(S.prep).flatMap(p=>p.s).filter(s=>s.done).length;
- $('yh').innerHTML=`<span class="bob" style="display:inline-block">${spr(HERO,P,7)}</span><div><span class="k" style="color:var(--mute)">Level ${level()}</span><h2 style="margin-top:8px">${esc(nm)}</h2><div class="xp"><i style="width:${S.xp%100}%"></i></div><p class="mute" style="margin-top:6px">${S.xp} XP total, ${100-S.xp%100} to level ${level()+1}</p></div><button class="ghost" type="button" id="editName">Rename</button>`;
+ ward();
+ $('yh').innerHTML=`<span class="bob" style="display:inline-block">${hero(6)}</span><div><span class="k" style="color:var(--mute)">Level ${level()}</span><h2 style="margin-top:8px">${esc(nm)}</h2><div class="xp"><i style="width:${S.xp%100}%"></i></div><p class="mute" style="margin-top:6px">${S.xp} XP total, ${100-S.xp%100} to level ${level()+1}</p></div><div class="btns" style="margin:0"><button class="ghost" type="button" id="editName">Rename</button><button type="button" id="toWard">Customize</button></div>`;
  $('yfigs').innerHTML=[[S.defeated.length,'bosses defeated'],[dn,'quests done'],[streak()+' d','streak'],[got+'/'+B.length,'trophies']].map(([b,s])=>`<div class="fig pb"><b>${b}</b><span>${s}</span></div>`).join('');
- $('troph').innerHTML=B.map(([t,d,on],i)=>`<div class="tr pb${on?'':' off'}">${spr(TROPHY,{...P,Y:['#ffcc33','#c9cde0','#ff8a2b','#4cc9f0','#3ee08f','#b26cff','#ff6fb5','#ffe14d'][i],L:'#fff'},5)}<b>${t}</b><span>${on?d:'Locked. '+d}</span></div>`).join('');
+ $('troph').innerHTML=B.map(([t,d,on],i)=>`<div class="tr pb${on?'':' off'}">${spr(TROPHY,{...P,Y:['#ffcc33','#c9cde0','#ff8a2b','#4cc9f0','#3ee08f','#b26cff','#ff6fb5','#ffe14d','#7aa7ff','#9be07a'][i],L:'#fff'},5)}<b>${t}</b><span>${on?d:'Locked. '+d}</span></div>`).join('');
  for(const n of new Set(S.items.map(x=>x.cls)))if(!cls(n))S.classes.push({name:n,teacher:'',h:HUES[S.classes.length%HUES.length]});
  if(!document.activeElement?.closest?.('#clsl'))$('clsl').innerHTML=S.classes.map((c,i)=>`<div class="clr"><span class="cdot" style="--h:${c.h}"></span><b>${esc(c.name)}</b><label class="vh" for="tc${i}">Teacher for ${esc(c.name)}</label><input id="tc${i}" data-tc="${i}" value="${esc(c.teacher)}" placeholder="Teacher's name" autocomplete="off"></div>`).join('');
 }
@@ -694,8 +771,8 @@ $('clsl').addEventListener('input',e=>{const i=e.target.dataset.tc;if(i==null)re
 
 /* ---------- HUD + tabs ---------- */
 function hud(){
- $('hud').innerHTML=`<div class="row"><span>LV ${level()}</span><span class="fire" title="Study streak">${spr(FLAME,P,2)}${streak()}</span></div><div class="xp" role="img" aria-label="${S.xp%100} of 100 XP to next level"><i style="width:${S.xp%100}%"></i></div>`;
- $('meBtn').innerHTML=`${avatar(S.me.name||'Player',3)}<span class="mn">${esc(first(S.me.name||'Player'))}</span>`;
+ $('hud').innerHTML=`<div class="row"><span>LV ${level()}</span><span class="hudt" id="hudt">${S.focus?mmss(S.focus.end-Date.now()):''}</span><span class="fire" title="Study streak">${spr(FLAME,P,2)}${streak()}</span></div><div class="xp" role="img" aria-label="${S.xp%100} of 100 XP to next level"><i style="width:${S.xp%100}%"></i></div>`;
+ $('meBtn').innerHTML=`${hero(2)}<span class="mn">${esc(first(S.me.name||'Player'))}</span>`;
  $('sampleNote').hidden=!(S.items.some(x=>x.sample)||S.mates.some(m=>m.sample));
 }
 function moveInd(instant){const a=document.querySelector('#tabs a[aria-current]'),ind=$('ind');if(!a){ind.style.width='0px';return}if(instant)ind.style.transition='none';ind.style.left=a.offsetLeft+'px';ind.style.width=a.offsetWidth+'px';if(instant){void ind.offsetWidth;ind.style.transition=''}if(!ind.classList.contains('ready'))requestAnimationFrame(()=>requestAnimationFrame(()=>ind.classList.add('ready')))}
@@ -705,15 +782,94 @@ const fitRO=new ResizeObserver(()=>{fit();moveInd(true)});fitRO.observe(barW);
 const tabsRO=new ResizeObserver(()=>moveInd(true));tabsRO.observe($('tabs'));
 document.fonts?.ready.then(()=>{fit();moveInd(true);drawPath()});
 
+let hudSig='',mapSig='';
+function counts(){
+ const w=S.reqs.filter(r=>r.status==='sent').length;$('reqN').hidden=!w;$('reqN').textContent=w;
+ const un=roomDays().reduce((n,d)=>n+(S.rooms[d]?.unread||0),0);$('roomN').hidden=!un;$('roomN').textContent=un;
+}
+/* ---------- study ---------- */
+let studyItem=null,fdur=25,fq=null,fflip=false,fres={got:0,again:0},fseen={},lastSeg=-1;
+const deckOf=id=>S.decks[id]||(S.decks[id]=[]);
+const mastery=d=>d.length?Math.round(d.reduce((a,c)=>a+c.box,0)/(d.length*4)*100):0;
+const mmss=ms=>{const t=Math.max(0,Math.ceil(ms/1000));return`${pad(Math.floor(t/60))}:${pad(t%60)}`};
+function study(){
+ const up=S.items.filter(x=>x.date>=T).sort((a,b)=>a.date.localeCompare(b.date));
+ if(!up.some(x=>x.id===studyItem))studyItem=(S.focus&&S.focus.item)||(up.find(x=>x.w==='major')||up[0])?.id||null;
+ $('stItem').innerHTML=up.map(x=>`<option value="${esc(x.id)}"${x.id===studyItem?' selected':''}>${esc(label(x))}, ${esc(fmt(x.date))}</option>`).join('')||'<option value="">Nothing coming up</option>';
+ focusPanel();cardsPanel();deckList();
+}
+function focusPanel(){
+ const x=S.items.find(i=>i.id===studyItem),f=S.focus;
+ if(f){const fx=S.items.find(i=>i.id===f.item);
+  $('focus').innerHTML=`<span class="k" style="color:var(--r)">Focus battle</span><h3>${esc(fx?label(fx):'Study')}</h3><span class="float" id="fboss">${spr(BOSS,P,6)}</span><div class="fhp" id="fhp"></div><div class="timer" id="ftime">${mmss(f.end-Date.now())}</div><p class="mute">Stay on task. The boss loses HP as the clock runs down. Switching tabs is fine.</p><div class="btns"><button class="ghost" type="button" id="fGive">Give up</button></div>`;lastSeg=-1;tickFocus();return}
+ if(!x){$('focus').innerHTML='<p class="mute">Add an assessment to start studying.</p>';return}
+ const boss=lvl(x.date)===4;
+ $('focus').innerHTML=`<span class="k" style="color:var(--r)">Focus battle</span><h3>${esc(label(x))}</h3><span class="float">${spr(boss?BOSS:RAIN,P,6)}</span><p class="mute">Pick a length and study without switching to anything else. Win to finish one of its quests and earn XP.</p><div class="durs">${[[1,'1 min demo'],[15,'15 min'],[25,'25 min'],[45,'45 min']].map(([m,l])=>`<button type="button" class="sm" data-dur="${m}" aria-pressed="${m===fdur}">${l}</button>`).join('')}</div><div class="btns"><button class="r" type="button" id="fStart">Start battle</button></div>`;
+}
+function tickFocus(){
+ const f=S.focus,chip=$('hudt');
+ if(!f){if(chip)chip.textContent='';$('focN').hidden=true;if(document.title!=='Crunchcast')document.title='Crunchcast';return}
+ const rem=f.end-Date.now(),t=mmss(rem);document.title=`${t} focus, Crunchcast`;if(chip)chip.textContent=t;$('focN').hidden=view==='study';$('focN').textContent='!';
+ const ft=$('ftime');if(ft)ft.textContent=t;
+ const hp=$('fhp');if(hp){const seg=Math.max(0,Math.ceil(rem/(f.dur*60000)*15));if(seg!==lastSeg){if(lastSeg>seg&&view==='study'){sfx('hit');const b=$('fboss');if(b&&!RM()){b.classList.remove('hitf');void b.offsetWidth;b.classList.add('hitf')}}lastSeg=seg;hp.innerHTML=Array.from({length:15},(_,i)=>`<i class="${i<seg?'':'x'}"></i>`).join('')}}
+ if(rem<=0)winFocus();
+}
+setInterval(tickFocus,1000);
+function winFocus(){const f=S.focus;if(!f)return;S.focus=null;document.title='Crunchcast';const x=S.items.find(i=>i.id===f.item),gain=x?xpOf(x):20;
+ change(()=>{const ss=S.prep[f.item]?.s.find(s=>!s.done);if(ss)ss.done=true;S.xp+=gain;S.focusDone=(S.focusDone||0)+1;if(!S.log.includes(T))S.log.push(T)},`Focus battle won. +${gain} XP`);
+ if($('banner').hidden)banner(`<span>Battle won!</span>${hero(5)}<small>${f.dur} minutes of focus on ${esc(x?label(x):'studying')}. +${gain} XP</small>`,'win')}
+function cardsPanel(){
+ const d=deckOf(studyItem||'none'),m=mastery(d);
+ if(!studyItem){$('cards').innerHTML='';return}
+ if(!d.length){$('cards').innerHTML=`<span class="k">Flashcards</span><p class="mute">No cards for this one yet. Add some in the deck below.</p>`;return}
+ if(fq===null){$('cards').innerHTML=`<span class="k">Flashcards</span><h3>${d.length} card${d.length>1?'s':''}, ${m}% mastered</h3><div class="lv5" role="img" aria-label="Mastery ${m} percent">${Array.from({length:10},(_,i)=>`<i class="${i<Math.round(m/10)?'on':''}"></i>`).join('')}</div><p class="mute">Cards you know least come first.</p><div class="btns"><button class="g" type="button" id="fcStart">Start flashcards</button></div>`;return}
+ if(!fq.length){$('cards').innerHTML=`<span class="k">Round complete</span>${spr(TROPHY,P,6)}<h3>${fres.got} got it, ${fres.again} again</h3><p class="mute">Mastery is now ${m}%.</p><div class="btns"><button class="g" type="button" id="fcStart">Another round</button><button class="ghost" type="button" id="fcStop">Done</button></div>`;return}
+ const c=d.find(c=>c.id===fq[0]);if(!c){fq.shift();return cardsPanel()}
+ $('cards').innerHTML=`<span class="k">${fres.got+fres.again+1} of ${fres.got+fres.again+fq.length}</span><button type="button" class="card${fflip?' back':''}" id="fcard" aria-live="polite"><span class="k">${fflip?'Answer':'Question'}</span>${esc(fflip?c.b:c.f)}</button><div class="btns">${fflip?'<button class="r" type="button" data-fans="0">Again</button><button class="g" type="button" data-fans="1">Got it</button>':'<button type="button" id="fcFlip">Flip</button>'}</div><p class="mute" style="font-size:16px">Keys: space flips, 1 for again, 2 for got it</p>`;
+}
+function flip(){if(!fq||!fq.length)return;fflip=!fflip;sfx('click');cardsPanel();const c=$('fcard');if(c&&!RM())c.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:200,easing:'steps(4)'})}
+function answer(ok){if(!fq||!fq.length||!fflip)return;const d=deckOf(studyItem),c=d.find(c=>c.id===fq[0]);fq.shift();fflip=false;
+ if(c){if(ok){c.box=Math.min(4,c.box+1);fres.got++;sfx('coin')}else{c.box=0;fres.again++;fseen[c.id]=(fseen[c.id]||0)+1;if(fseen[c.id]<3)fq.push(c.id);sfx('no')}}
+ if(!fq.length){const gain=Math.min(30,fres.got*3);change(()=>{S.xp+=gain},`Round done. +${gain} XP`)}else cardsPanel()}
+function deckList(){const d=deckOf(studyItem||'none');
+ $('dlist').innerHTML=d.map(c=>`<li><b>${esc(c.f)}</b><span class="bk">${esc(c.b)}</span><span class="lv5" role="img" aria-label="Level ${c.box} of 4">${[1,2,3,4].map(n=>`<i class="${c.box>=n?'on':''}"></i>`).join('')}</span><button class="ghost sm" type="button" data-cdel="${esc(c.id)}">Delete</button></li>`).join('')||'<li class="mute" style="display:block">No cards yet.</li>'}
+function addCards(pairs){if(!studyItem)return toast('Pick an assessment first.');const d=deckOf(studyItem);const n=pairs.filter(([f,b])=>f&&b).map(([f,b])=>({id:nid('c'),f,b,box:0}));if(!n.length)return toast('Write both a question and an answer.');d.push(...n);sfx('coin');deckList();cardsPanel();toast(`${n.length} card${n.length>1?'s':''} added.`)}
+$('stItem').addEventListener('change',()=>{studyItem=$('stItem').value;fq=null;fflip=false;render()});
+$('cAdd').addEventListener('click',()=>{addCards([[$('cF').value.trim(),$('cB').value.trim()]]);if($('cF').value&&$('cB').value){$('cF').value='';$('cB').value='';$('cF').focus()}});
+$('cBulkBtn').addEventListener('click',()=>{addCards($('cBulk').value.split('\n').map(l=>{const i=l.search(/\s[-:]\s|\t/);return i<0?['','']:[l.slice(0,i).trim(),l.slice(i).replace(/^\s*[-:\t]\s*/,'').trim()]}));$('cBulk').value=''});
+document.addEventListener('keydown',e=>{if(view!=='study'||!fq||!fq.length||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||e.target.closest('dialog'))return;
+ if(e.key===' '&&e.target.id!=='fcard'&&!e.target.closest('button')){e.preventDefault();flip()}else if(e.key==='1')answer(false);else if(e.key==='2')answer(true)});
+
+/* ---------- wardrobe ---------- */
+const COATS=[['Yellow','#ffcc33'],['Red','#ff4d6d'],['Green','#3ee08f'],['Blue','#4cc9f0'],['Pink','#ff6fb5'],['Purple','#b26cff',{lv:4}],['Gold','#ffd700',{boss:1}]];
+const SKINS=[['Light','#f6d5b8'],['Fair','#f2c49b'],['Tan','#d9a37a'],['Brown','#a86b45'],['Deep','#6e4429']];
+const HAIRS=[['Black','#1d1a33'],['Dark brown','#3b2a20'],['Auburn','#7a3b1d'],['Ginger','#c07a2c'],['Blond','#e8c35a'],['Pink','#ff6fb5',{tro:2}]];
+const BOOTS=[['Red','#ff4d6d'],['Black','#1d1a33'],['Green','#3ee08f'],['Blue','#4cc9f0']];
+const ACCS=[['none','None'],['cap','Cap'],['shades','Shades',{tro:3}],['phones','Headphones',{streak:5}],['crown','Crown',{lv:6}]];
+const trophyCount=()=>trophies().filter(t=>t[2]).length;
+const isOpen=r=>!r||((!r.lv||level()>=r.lv)&&(!r.boss||S.defeated.length>0)&&(!r.tro||trophyCount()>=r.tro)&&(!r.streak||streak()>=r.streak));
+const reqText=r=>r.lv?`Reach level ${r.lv}`:r.boss?'Defeat a boss':r.tro?`Earn ${r.tro} trophies`:`Keep a ${r.streak}-day streak`;
+const openSet=()=>[...COATS.map(o=>[o[0]+' raincoat',o[2]]),...HAIRS.map(o=>[o[0]+' hair',o[2]]),...ACCS.map(o=>[o[1],o[2]])].filter(o=>o[1]&&isOpen(o[1])).map(o=>o[0]);
+function ward(){const L=S.me.look,sw=(kind,list)=>list.map(([n,v,r])=>{const o=isOpen(r);return`<button type="button" class="sw${o?'':' lk'}" data-look="${kind}|${v}" aria-pressed="${L[kind]===v}" title="${n}${o?'':': '+reqText(r)}" style="--sw:${v}">${o?'':spr(['.KKK.','K...K','KKKKK','KK.KK','KKKKK'],P,4)}<span class="vh">${n}${o?'':', locked. '+reqText(r)}</span></button>`}).join('');
+ $('ward').innerHTML=`<div class="wprev"><span class="bob" style="display:inline-block">${hero(8)}</span></div><div class="wopts">
+ <div class="wg"><span class="k">Raincoat</span><div class="sws">${sw('coat',COATS)}</div></div>
+ <div class="wg"><span class="k">Hood</span><div class="sws"><button type="button" class="sm swt" data-look="hood|1" aria-pressed="${!!L.hood}">Up</button><button type="button" class="sm swt" data-look="hood|0" aria-pressed="${!L.hood}">Down</button></div></div>
+ <div class="wg"><span class="k">Hair${L.hood?' (shows with hood down)':''}</span><div class="sws">${sw('hair',HAIRS)}</div></div>
+ <div class="wg"><span class="k">Skin</span><div class="sws">${sw('skin',SKINS)}</div></div>
+ <div class="wg"><span class="k">Boots</span><div class="sws">${sw('boots',BOOTS)}</div></div>
+ <div class="wg"><span class="k">Extra</span><div class="sws">${ACCS.map(([v,n,r])=>{const o=isOpen(r);return`<button type="button" class="sm swt${o?'':' lk'}" data-look="acc|${v}" aria-pressed="${L.acc===v}" title="${o?n:n+': '+reqText(r)}">${n}${o?'':' (locked)'}</button>`}).join('')}</div></div></div>`}
+
 function render(){
- hud();bossCard();mapGrid();detail();quests();reqForm();log();player();
+ hud();counts();
  document.body.dataset.view=view;
  document.querySelectorAll('section[data-view]').forEach(s=>s.classList.toggle('on',s.dataset.view===view));
- party();drawPath();
+ if(view==='map'){bossCard();mapGrid();detail();drawPath()}
+ else if(view==='quests')quests();else if(view==='study')study();else if(view==='requests')reqForm();else if(view==='party')party();else if(view==='log')log();else if(view==='player')player();
  document.querySelectorAll('#tabs a').forEach(a=>a.dataset.v===view?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
- fit();moveInd();save();boot=false;
+ const sig=$('hud').textContent+'|'+(S.me.name||'');if(sig!==hudSig){hudSig=sig;fit()}
+ moveInd();save();boot=false;
 }
-function route(){const h=location.hash.slice(1);view=['map','quests','requests','party','log','player'].includes(h)?h:'map';if(view==='map')boot=true;render()}
+function route(){const h=location.hash.slice(1);view=['map','quests','study','requests','party','log','player'].includes(h)?h:'map';if(view==='map')boot=true;render()}
 addEventListener('hashchange',()=>{const go=()=>{route();scrollTo(0,0)};if(document.startViewTransition&&!RM())document.startViewTransition(go);else go()});
 
 /* ---------- dialogs ---------- */
@@ -762,6 +918,17 @@ document.addEventListener('click',e=>{
  else if(d.qr){if(!room)return;roomFor(room).msgs.push({from:'me',text:d.qr});sfx('click');render();roomReply(room,d.qr)}
  else if(d.group){const ms=mateStorm(d.group);pendingCos=ms.map(m=>m.name);reqForm();$('rDay').value=d.group;rTouched=false;reqForm();
   const R=roomFor(d.group);R.msgs.push({kind:'sys',text:'You rallied the party'});ms.forEach((m,i)=>roomSay(d.group,m.name,i?'Signed.':'Signed! Thanks for writing it.',900+i*2300));sfx('lvl');location.hash='requests';toast(`${andList(ms.map(m=>first(m.name)))} co-sign your request.`)}
+ else if(d.dur){fdur=+d.dur;sfx('click');focusPanel()}
+ else if(b.id==='fStart'){if(!studyItem)return;S.focus={item:studyItem,dur:fdur,start:Date.now(),end:Date.now()+fdur*60000};sfx('lvl');render()}
+ else if(b.id==='fGive'){S.focus=null;sfx('no');render();toast('Battle abandoned. No XP this time.')}
+ else if(b.id==='fcStart'){const dk=deckOf(studyItem);fq=[...dk].sort((a,b)=>a.box-b.box).map(c=>c.id);fres={got:0,again:0};fseen={};fflip=false;sfx('click');cardsPanel()}
+ else if(b.id==='fcStop'){fq=null;cardsPanel()}
+ else if(b.id==='fcFlip'||b.id==='fcard')flip();
+ else if(d.fans!=null)answer(d.fans==='1');
+ else if(d.cdel){const dk=deckOf(studyItem),i=dk.findIndex(c=>c.id===d.cdel);if(i>-1){dk.splice(i,1);if(fq)fq=fq.filter(x=>x!==d.cdel);deckList();cardsPanel()}}
+ else if(d.look){const[k,v]=d.look.split('|'),list={coat:COATS,hair:HAIRS,acc:ACCS}[k],o=list&&list.find(x=>(k==='acc'?x[0]:x[1])===v),r=o&&o[2];
+  if(r&&!isOpen(r)){sfx('no');toast(`Locked. ${reqText(r)} to unlock it.`)}else{S.me.look[k]=k==='hood'?+v:v;sfx('coin');mapSig='';hud();ward();$('yh').querySelector('.bob').innerHTML=hero(6)}}
+ else if(b.id==='toWard'){$('wardh').scrollIntoView({behavior:RM()?'auto':'smooth',block:'start'})}
  else if(b.id==='thm')toggleTheme(b);
  else if(b.id==='snd'){soundOn=!soundOn;try{localStorage.setItem(SKEY,soundOn?'on':'off')}catch(e){}syncThm();sfx('click')}
  else if(b.id==='meBtn'){sfx('click');location.hash='player'}
