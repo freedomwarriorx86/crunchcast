@@ -1,19 +1,19 @@
 # Crunchcast
 
-An exam weather forecast for students. Crunchcast maps your tests, quizzes, essays and projects for the next six weeks and warns you when a day turns into a storm: three or more major assessments at once.
+Exam season as an arcade game. Crunchcast turns your next six weeks of tests, quizzes, essays and projects into a pixel-art world map, and every day with three or more major assessments becomes a boss fight you can prepare for.
 
 **Live app:** https://freedomwarriorx86.github.io/crunchcast/
 
-## What it does
+## How it plays
 
-- **Radar** shows the next six weeks as a live radar screen. Rings are weeks, each class gets a slice, every assessment is a blip, and storm days show as red fronts. A five-day forecast sits beside it.
-- **Calendar** colours each school day from clear to storm, shows which classmates are busy the same day, and lets you add, edit and delete assessments.
-- **Study plan** spreads prep sessions over the lighter days before each assessment, never on the day itself. Tick them off to raise your readiness and keep your study streak going.
-- **Requests** picks the lightest nearby day and writes a polite reschedule letter to your teacher in your choice of tone. Teachers reply, and an approved request moves the assessment.
-- **Class** swaps share codes with classmates to find shared storms. Each shared storm has a storm room for group chat, where you can start one group request that classmates co-sign.
-- **Your page** shows badges, your streak and your classes with teacher names for the letters.
+- **Map:** each school day is a stage on a winding path: clear, cloudy, rain or boss. Your character stands on today. Pick any stage to see what is due and how ready you are.
+- **Bosses:** a pile-up day is a thundercloud boss with an HP bar. Every prep session you finish deals a hit, and finishing them all defeats the boss.
+- **Quests:** prep sessions are spread automatically over lighter days before each assessment, never on the day itself. Each one earns XP toward your next level and keeps your study streak alive.
+- **Requests:** Crunchcast picks the lightest nearby day and writes a polite reschedule request to the right teacher. The teacher answers in a dialog box, and an approved request moves the assessment on the map.
+- **Party:** swap share codes with classmates to see who faces the same bosses, chat in that day's storm room, and rally the party behind one co-signed group request.
+- **Log and Player:** every assessment and how heavy each week is, plus your level, trophies and your classes with teacher names.
 
-A switch in the top bar flips between light and dark mode.
+Day and night levels, chiptune sound effects with a mute switch, and reduced motion are all supported.
 
 The app is a single `index.html` with no build step. It opens with sample assessments and classmates so you can try every feature, and the sample resets when you reload.
 
