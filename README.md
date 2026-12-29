@@ -2,7 +2,9 @@
 
 Exam season as an arcade game. Crunchcast turns your next six weeks of tests, quizzes, essays and projects into a pixel-art world map, and every day with three or more major assessments becomes a boss fight you can prepare for.
 
-**Live app:** https://freedomwarriorx86.github.io/crunchcast/
+**[Open the live demo](https://freedomwarriorx86.github.io/crunchcast/)**
+
+![Crunchcast's world map, with a boss fight on a crowded exam day](docs/crunchcast.jpg)
 
 ## How it plays
 
@@ -16,6 +18,14 @@ Exam season as an arcade game. Crunchcast turns your next six weeks of tests, qu
 
 Day and night levels, chiptune sound effects with a mute switch, and reduced motion are all supported.
 
-The app is a single `index.html` with no build step. It opens with sample assessments and classmates so you can try every feature, and the sample resets when you reload.
+## Run it locally
+
+```bash
+git clone https://github.com/freedomwarriorx86/crunchcast
+cd crunchcast
+python3 -m http.server 8080   # then open http://localhost:8080
+```
+
+The app is a single `index.html` in plain HTML, CSS and JavaScript, with no build step. It opens with sample assessments and classmates so you can try every feature, and the sample resets when you reload.
 
 Built for CosmoHacks 2026 ("Tech for Student or Community Life").
